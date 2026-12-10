@@ -1,12 +1,9 @@
 /**
- * Envelope encryption for stored financial values (ADR 0008).
+ * Sealing for short-lived cookies (the Google sign-in state). AES-256-GCM with a context
+ * string bound as additional data. Diwan never holds Hawl's key-encryption key, so it has no
+ * way to decrypt anyone's financial records (ADR 0011).
  *
- * Each user has a random AES-256-GCM data key. It is stored wrapped (encrypted) by the
- * key-encryption key (KEK), which exists only as a Worker secret. Payloads are encrypted with
- * the data key, and the caller's context string (record and user IDs) is bound as additional
- * authenticated data, so a payload copied to another row or user fails to decrypt.
- *
- * Format of an encrypted value: `v1.<base64url iv>.<base64url ciphertext+tag>`.
+ * Format: `v1.<base64url iv>.<base64url ciphertext+tag>`.
  */
 
 const FORMAT_VERSION = 'v1';
@@ -58,41 +55,15 @@ async function open(key: CryptoKey, sealed: string, context: string) {
 }
 
 /** Imports the key-encryption key from its base64 secret. It must decode to exactly 32 bytes. */
-export async function importKek(secret: string): Promise<CryptoKey> {
+export async function importSecretKey(secret: string): Promise<CryptoKey> {
   const raw = fromBase64(secret.trim());
   if (raw.length !== KEY_BYTES) {
-    throw new Error('DATA_ENCRYPTION_KEY must be 32 bytes, base64-encoded');
+    throw new Error('DIWAN_SECRET must be 32 bytes, base64-encoded');
   }
   return importAesKey(raw);
 }
 
-const dataKeyContext = (userId: string) => `user-key:${userId}`;
 
-/** Creates a new data key for a user. Store `wrappedKey`; never store the raw key. */
-export async function createDataKey(
-  kek: CryptoKey,
-  userId: string,
-): Promise<{ key: CryptoKey; wrappedKey: string }> {
-  const raw = crypto.getRandomValues(new Uint8Array(KEY_BYTES));
-  const wrappedKey = await seal(kek, raw, dataKeyContext(userId));
-  const key = await importAesKey(raw);
-  raw.fill(0);
-  return { key, wrappedKey };
-}
-
-/** Unwraps a stored data key. Fails if the wrapped key belongs to another user. */
-export async function unwrapDataKey(
-  kek: CryptoKey,
-  wrappedKey: string,
-  userId: string,
-): Promise<CryptoKey> {
-  const raw = await open(kek, wrappedKey, dataKeyContext(userId));
-  const key = await importAesKey(raw);
-  raw.fill(0);
-  return key;
-}
-
-/** Encrypts a JSON-serialisable value. `context` must identify the record and its owner. */
 export async function encryptJson(
   key: CryptoKey,
   value: unknown,
