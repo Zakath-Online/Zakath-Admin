@@ -63,7 +63,6 @@ export async function importSecretKey(secret: string): Promise<CryptoKey> {
   return importAesKey(raw);
 }
 
-
 export async function encryptJson(
   key: CryptoKey,
   value: unknown,

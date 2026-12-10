@@ -1,5 +1,5 @@
 /** A plain link, so Google sign-in works without JavaScript. */
-export function GoogleButton({ next = '/dashboard' }: { next?: string }) {
+export function GoogleButton({ next = '/' }: { next?: string }) {
   return (
     <a
       href={`/api/auth/google?next=${encodeURIComponent(next)}`}
