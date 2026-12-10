@@ -20,6 +20,14 @@ export const STATUS_LABELS: Record<TicketStatus, string> = {
   resolved: 'Resolved',
 };
 
+/** Status names as admins see them in Diwan. */
+export const ADMIN_STATUS_LABELS: Record<TicketStatus, string> = {
+  new: 'New',
+  open: 'Open',
+  waiting: 'Waiting on user',
+  resolved: 'Resolved',
+};
+
 export interface Ticket {
   id: string;
   uid: string | null;

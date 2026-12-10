@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
-import { STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
+import { ADMIN_STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
 import { cn } from '@/lib/cn';
 import { requireAdmin } from '@/server/session';
 import { listTickets } from '@/server/tickets';
@@ -9,7 +9,7 @@ import { listTickets } from '@/server/tickets';
 export const metadata: Metadata = { title: 'Inbox' };
 
 const TABS: (TicketStatus | 'all')[] = ['new', 'open', 'waiting', 'resolved', 'all'];
-const tabLabel = (t: TicketStatus | 'all') => (t === 'all' ? 'All' : STATUS_LABELS[t]);
+const tabLabel = (t: TicketStatus | 'all') => (t === 'all' ? 'All' : ADMIN_STATUS_LABELS[t]);
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium',
   timeStyle: 'short',
@@ -73,7 +73,7 @@ export default async function InboxPage({ searchParams }: PageProps<'/'>) {
                   <td className="p-3">
                     {TICKET_CATEGORIES.find((c) => c.id === t.category)?.label}
                   </td>
-                  <td className="p-3">{STATUS_LABELS[t.status]}</td>
+                  <td className="p-3">{ADMIN_STATUS_LABELS[t.status]}</td>
                   <td className="p-3">{dateFormat.format(t.updatedAt)}</td>
                 </tr>
               ))}

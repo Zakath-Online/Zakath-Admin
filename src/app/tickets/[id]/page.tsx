@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { statusAction } from '@/features/admin/actions';
 import { NoteForm, ReplyForm } from '@/features/admin/TicketForms';
-import { STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
+import { ADMIN_STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
 import { cn } from '@/lib/cn';
 import { requireAdmin } from '@/server/session';
 import { getTicket } from '@/server/tickets';
@@ -80,7 +80,7 @@ export default async function TicketPage({ params }: PageProps<'/tickets/[id]'>)
             <strong>Opened:</strong> {timeFormat.format(ticket.createdAt)} UTC
           </p>
           <p>
-            <strong>Status:</strong> {STATUS_LABELS[ticket.status]}
+            <strong>Status:</strong> {ADMIN_STATUS_LABELS[ticket.status]}
           </p>
           {ticket.uid && (
             <p>
@@ -99,7 +99,7 @@ export default async function TicketPage({ params }: PageProps<'/tickets/[id]'>)
                 <input type="hidden" name="ticketId" value={ticket.id} />
                 <input type="hidden" name="status" value={s} />
                 <Button type="submit" variant="secondary" className="w-full">
-                  {STATUS_LABELS[s]}
+                  {ADMIN_STATUS_LABELS[s]}
                 </Button>
               </form>
             ))}

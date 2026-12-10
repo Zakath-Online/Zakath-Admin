@@ -5,7 +5,7 @@ import { SelectField } from '@/components/forms/SelectField';
 import { TextAreaField } from '@/components/forms/TextAreaField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '@/features/auth/FormMessage';
-import { BODY_MAX, STATUS_LABELS } from '@/features/support/tickets';
+import { BODY_MAX, ADMIN_STATUS_LABELS } from '@/features/support/tickets';
 import { noteAction, replyAction, type ActionState } from './actions';
 
 function Result({ state }: { state: ActionState }) {
@@ -36,7 +36,7 @@ export function ReplyForm({ ticketId, toEmail }: { ticketId: string; toEmail: st
       >
         {(['waiting', 'open', 'resolved'] as const).map((s) => (
           <option key={s} value={s}>
-            {STATUS_LABELS[s]}
+            {ADMIN_STATUS_LABELS[s]}
           </option>
         ))}
       </SelectField>
