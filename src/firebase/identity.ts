@@ -107,6 +107,16 @@ export function createIdentity(config: FirebaseConfig, fetchImpl: typeof fetch =
       }
     },
 
+    /** A verification link for the account's email, generated with admin rights. */
+    async verificationLink(email: string): Promise<string> {
+      const { oobLink } = await post<{ oobLink: string }>(
+        `${base}/accounts:sendOobCode`,
+        { requestType: 'VERIFY_EMAIL', email, returnOobLink: true },
+        true,
+      );
+      return oobLink;
+    },
+
     async createSessionCookie(idToken: string): Promise<string> {
       const { sessionCookie } = await post<{ sessionCookie: string }>(
         `${project}:createSessionCookie`,
