@@ -1,0 +1,9 @@
+# Build scripts are blocked by default. Only packages listed here may run them.
+allowBuilds:
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+  workerd: true
+  # firebase-tools (emulators): optional postinstall steps it does not need.
+  protobufjs: false
+  re2: false
