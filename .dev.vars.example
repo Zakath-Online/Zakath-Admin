@@ -1,0 +1,29 @@
+# Local secrets for `pnpm dev` and `pnpm preview`. Copy to .dev.vars (ignored by git).
+# Never commit real values.
+
+# Public URLs of Diwan and of Hawl (linked from emails to users).
+APP_URL=http://localhost:3001
+HAWL_URL=http://localhost:3000
+
+# Local development uses the Firebase emulators (`pnpm emulators`, here or in Zakath-App).
+FIREBASE_PROJECT_ID=demo-zakath
+FIREBASE_API_KEY=demo-key
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
+
+# Against a real project instead: remove the two emulator hosts and paste the service-account
+# key JSON on one line.
+FIREBASE_SERVICE_ACCOUNT=
+
+# 32 random bytes, base64: `openssl rand -base64 32`. Seals the Google sign-in state cookie.
+DIWAN_SECRET=
+
+# Google OAuth web client. Authorised redirect URI: <APP_URL>/api/auth/google/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Resend API key for replies to users. Leave empty locally: emails are logged.
+RESEND_API_KEY=
+EMAIL_FROM=Zakath Online <support@zakath.online>
+
+NEXT_TELEMETRY_DISABLED=1
