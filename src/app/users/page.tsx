@@ -21,7 +21,7 @@ export default async function UsersPage({ searchParams }: PageProps<'/users'>) {
     <div className="mx-auto max-w-xl space-y-6 px-4 py-10">
       <h1 className="text-3xl">Users</h1>
       {params.deleted === '1' && <FormMessage tone="info">The account was deleted.</FormMessage>}
-      {email && <FormMessage tone="error">No account uses {email}.</FormMessage>}
+      {email && <FormMessage tone="error">{`No account uses ${email}.`}</FormMessage>}
       <Card>
         <form method="get" className="space-y-4">
           <TextField
