@@ -5,7 +5,11 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { statusAction } from '@/features/admin/actions';
 import { NoteForm, ReplyForm } from '@/features/admin/TicketForms';
-import { ADMIN_STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
+import {
+  ADMIN_STATUS_LABELS,
+  TICKET_CATEGORIES,
+  type TicketStatus,
+} from '@/features/support/tickets';
 import { cn } from '@/lib/cn';
 import { requireAdmin } from '@/server/session';
 import { getTicket } from '@/server/tickets';
