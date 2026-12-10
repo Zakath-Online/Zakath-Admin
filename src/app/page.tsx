@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
-import { ADMIN_STATUS_LABELS, TICKET_CATEGORIES, type TicketStatus } from '@/features/support/tickets';
+import {
+  ADMIN_STATUS_LABELS,
+  TICKET_CATEGORIES,
+  type TicketStatus,
+} from '@/features/support/tickets';
 import { cn } from '@/lib/cn';
 import { requireAdmin } from '@/server/session';
 import { listTickets } from '@/server/tickets';
