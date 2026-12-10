@@ -45,14 +45,3 @@ export async function removeEntry(admin: AdminUser, id: string) {
     adminAuditWrite(firestore, admin, 'waitlist.removed', `waitlist:${id}`),
   ]);
 }
-
-export async function listAudit(limit = 200) {
-  const { firestore } = await getFirebase();
-  const docs = await firestore.query<{
-    adminEmail: string;
-    action: string;
-    target: string;
-    createdAt: Date;
-  }>('', 'adminAudit', { orderBy: [['createdAt', 'desc']], limit });
-  return docs.map((d) => ({ id: d.id, ...d.data }));
-}

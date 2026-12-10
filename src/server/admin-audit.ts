@@ -1,5 +1,6 @@
 import 'server-only';
 import type { Firestore, Write } from '@/firebase/firestore';
+import { getFirebase } from '@/server/firebase';
 import type { AdminUser } from '@/server/session';
 
 export interface AdminAuditEntry {
@@ -26,4 +27,16 @@ export function adminAuditWrite(
     target,
     createdAt: new Date(),
   });
+}
+
+/** Most recent first. */
+export async function listAudit(limit = 200) {
+  const { firestore } = await getFirebase();
+  const docs = await firestore.query<{
+    adminEmail: string;
+    action: string;
+    target: string;
+    createdAt: Date;
+  }>('', 'adminAudit', { orderBy: [['createdAt', 'desc']], limit });
+  return docs.map((d) => ({ id: d.id, ...d.data }));
 }
