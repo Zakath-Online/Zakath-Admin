@@ -45,6 +45,8 @@ To make a local admin, create an account in the Auth emulator and set its custom
 
 ## Deploying
 
+Cloudflare Workers Builds is connected to this repository: every merge to `main` builds with `npx opennextjs-cloudflare build` and deploys with `npx opennextjs-cloudflare deploy` (Node 26, set by the `NODE_VERSION` build variable). Secrets stay on the Worker and are not needed at build time. The steps below are for the first deployment or a manual one.
+
 Free plans only. One-time setup:
 
 1. In `wrangler.jsonc`, set `FIREBASE_PROJECT_ID` and `FIREBASE_API_KEY` (the Diwan web app's config).
