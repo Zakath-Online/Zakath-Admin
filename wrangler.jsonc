@@ -17,7 +17,7 @@
     "HAWL_URL": "https://app.zakath.online",
     "EMAIL_FROM": "Zakath Online <support@zakath.online>",
     // Firebase project and public web API key (ADR 0010). Not secrets.
-    "FIREBASE_PROJECT_ID": "zakath-online-prod",
+    "FIREBASE_PROJECT_ID": "zakath-online-production",
     "FIREBASE_API_KEY": "",
   },
   // Secrets, set with `wrangler secret put`: FIREBASE_SERVICE_ACCOUNT (the key JSON),
