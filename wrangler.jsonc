@@ -18,7 +18,7 @@
     "EMAIL_FROM": "Zakath Online <support@zakath.online>",
     // Firebase project and public web API key (ADR 0010). Not secrets.
     "FIREBASE_PROJECT_ID": "zakath-online-production",
-    "FIREBASE_API_KEY": "",
+    "FIREBASE_API_KEY": "AIzaSyARZcvDmTEvfVC0uXfQ7zku7qNXXb8P-Wk",
   },
   // Secrets, set with `wrangler secret put`: FIREBASE_SERVICE_ACCOUNT (the key JSON),
   // DIWAN_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY.
