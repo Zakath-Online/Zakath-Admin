@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { AuthCard } from '@/components/common/AuthCard';
 import { FormMessage } from '@/features/auth/FormMessage';
-import { GoogleButton } from '@/features/auth/GoogleButton';
+import { AuthDivider, GoogleButton } from '@/features/auth/GoogleButton';
 import { SignInForm } from '@/features/auth/SignInForm';
 import { safeNextPath } from '@/lib/safe-redirect';
 import { isGoogleEnabled } from '@/server/firebase';
@@ -25,7 +25,7 @@ export default async function SignInPage({ searchParams }: PageProps<'/sign-in'>
       {(await isGoogleEnabled()) && (
         <>
           <GoogleButton next={next} />
-          <p className="text-center text-sm text-muted">or with your email</p>
+          <AuthDivider />
         </>
       )}
       <SignInForm next={next} />

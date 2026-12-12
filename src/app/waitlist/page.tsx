@@ -67,7 +67,7 @@ export default async function WaitlistPage({ searchParams }: PageProps<'/waitlis
               <tr key={e.id}>
                 <td className="p-3">{e.name}</td>
                 <td className="p-3">{e.email}</td>
-                <td className="p-3">{e.phone ?? '—'}</td>
+                <td className="p-3 whitespace-nowrap tabular-nums">{e.phone ?? '—'}</td>
                 <td className="p-3">{dateFormat.format(e.createdAt)}</td>
                 <td className="p-3">
                   <form action={contactedAction}>
