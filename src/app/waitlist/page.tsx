@@ -48,7 +48,7 @@ export default async function WaitlistPage({ searchParams }: PageProps<'/waitlis
           Search
         </Button>
       </form>
-      <Card className="overflow-x-auto p-0">
+      <Card className="relative overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-sand text-muted">
             <tr>
