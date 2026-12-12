@@ -45,7 +45,7 @@ export default async function InboxPage({ searchParams }: PageProps<'/'>) {
           </Link>
         ))}
       </nav>
-      <Card className="p-0">
+      <Card className="relative overflow-x-auto p-0">
         {tickets.length === 0 ? (
           <p className="p-6 text-muted">Nothing here.</p>
         ) : (
